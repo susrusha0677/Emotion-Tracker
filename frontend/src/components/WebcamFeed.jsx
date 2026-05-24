@@ -1,4 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import HUDOverlay from './HUDOverlay';
 import FaceBox from './FaceBox';
 
@@ -45,16 +46,17 @@ const WebcamFeed = ({ frameData, demoMode = false }) => {
   const confidence = frameData?.confidence || 0;
 
   return (
-    <div
+    <motion.div
       ref={containerRef}
       className="relative w-full overflow-hidden"
       style={{
         aspectRatio: '4/3',
         background: 'var(--surface)',
-        boxShadow: `inset 0 0 40px var(--emotion-glow)`,
+        boxShadow: `inset 0 0 50px var(--emotion-glow), 0 0 30px rgba(0,0,0,0.5)`,
         border: '1px solid var(--border)',
-        transition: 'box-shadow 0.6s ease',
+        transition: 'box-shadow 0.6s ease, border-color 0.6s ease',
       }}
+      whileHover={{ borderColor: 'rgba(0, 229, 255, 0.15)' }}
     >
       {/* Video / Image */}
       {hasImage ? (
@@ -76,8 +78,16 @@ const WebcamFeed = ({ frameData, demoMode = false }) => {
       ) : (
         <div className="w-full h-full flex items-center justify-center">
           <div className="text-center">
-            <div className="mono text-xs mb-2" style={{ color: 'var(--muted)' }}>NO SIGNAL</div>
-            <div className="w-12 h-12 border-2 border-t-transparent rounded-full animate-spin mx-auto" style={{ borderColor: 'var(--emotion-primary)', borderTopColor: 'transparent' }} />
+            <div className="mono text-xs mb-3" style={{ color: 'var(--muted)' }}>NO SIGNAL</div>
+            <div
+              className="w-12 h-12 border-2 border-t-transparent rounded-full animate-spin mx-auto"
+              style={{
+                borderColor: 'var(--emotion-primary)',
+                borderTopColor: 'transparent',
+                filter: 'drop-shadow(0 0 6px var(--emotion-glow))',
+              }}
+            />
+            <div className="mono text-xs mt-3" style={{ color: 'var(--muted)', fontSize: 9 }}>AWAITING INPUT STREAM</div>
           </div>
         </div>
       )}
@@ -92,7 +102,7 @@ const WebcamFeed = ({ frameData, demoMode = false }) => {
 
       {/* HUD overlay */}
       <HUDOverlay faceDetected={faceDetected} fps={fps} confidence={confidence} />
-    </div>
+    </motion.div>
   );
 };
 

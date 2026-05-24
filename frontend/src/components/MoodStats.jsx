@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { emotionConfig } from '../utils/emotionConfig';
 
 const MoodStats = ({ dominantEmotion, dominantPercent, sessionStats, sessionTime }) => {
@@ -20,22 +21,33 @@ const MoodStats = ({ dominantEmotion, dominantPercent, sessionStats, sessionTime
 
   return (
     <div className="grid grid-cols-2 gap-2">
-      {stats.map((stat) => (
-        <div
+      {stats.map((stat, i) => (
+        <motion.div
           key={stat.label}
-          className="glass-card px-3 py-2.5 flex flex-col"
+          className="glass-card px-3 py-3 flex flex-col relative overflow-hidden"
           style={{ borderColor: `${stat.color}15` }}
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: i * 0.08, duration: 0.3 }}
         >
+          {/* Subtle top accent */}
+          <div
+            className="absolute top-0 left-0 right-0 h-[1px]"
+            style={{ background: `linear-gradient(90deg, transparent, ${stat.color}30, transparent)` }}
+          />
           <span className="mono text-xs tracking-widest" style={{ color: 'var(--muted)', fontSize: 9 }}>
             {stat.label}
           </span>
-          <span className="mono text-sm font-bold mt-0.5 tabular-nums" style={{ color: stat.color }}>
+          <span
+            className="mono text-sm font-bold mt-1 tabular-nums"
+            style={{ color: stat.color, textShadow: `0 0 8px ${stat.color}30` }}
+          >
             {stat.value}
           </span>
-          <span className="mono text-xs" style={{ color: 'var(--muted)', fontSize: 9 }}>
+          <span className="mono text-xs mt-0.5" style={{ color: 'var(--muted)', fontSize: 9 }}>
             {stat.sub}
           </span>
-        </div>
+        </motion.div>
       ))}
     </div>
   );
